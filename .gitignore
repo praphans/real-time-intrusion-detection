@@ -1,0 +1,27 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local model weights and runtime artifacts
+models/*.pt
+models/*.onnx
+models/*.engine
+*.log
+recordings/
+snapshots/
+evidence/
+
+# Streamlit local state
+.streamlit/secrets.toml
+
