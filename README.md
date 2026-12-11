@@ -5,6 +5,12 @@ a local YOLO model, checks a user-drawn restricted polygon, and plays the
 supplied alarm when an intrusion is confirmed. The interface is one Tkinter
 window; frames, polygon points, and detections are kept in memory only.
 
+## Screenshots
+
+### Automatic monitoring dashboard
+
+![PyroGuard automatic monitoring dashboard](img.png)
+
 ## Requirements
 
 - Python 3.10 or newer
