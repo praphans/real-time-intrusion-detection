@@ -1,77 +1,34 @@
 # Real-time Intrusion Detection
 
-A small local desktop application that opens a video file, detects people with
-a local YOLO model, checks a user-drawn restricted polygon, and plays the
-supplied alarm when an intrusion is confirmed. The interface is one Tkinter
-window; frames, polygon points, and detections are kept in memory only.
+A desktop app that detects people in video and alerts when they enter a defined restricted zone. All processing runs locally.
 
 ## Screenshots
 
 ### Automatic monitoring dashboard
 
-![PyroGuard automatic monitoring dashboard](img.png)
-
-## Requirements
-
-- Python 3.10 or newer
-- Windows/macOS/Linux with a Tk-enabled Python installation
-- A compatible local Ultralytics YOLO model at `models/yolo11n.pt`
-- The supplied `mixkit-classic-alarm-995.wav` file in the project root
-
-No model is fabricated. The existing local `models/yolo11n.pt` is retained.
-
-## Install
-
-```powershell
-cd D:\project\real-time-intrusion-detection
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-If `.venv` already exists, skip the `py -3 -m venv .venv` line. Always
-activate `.venv` before installing or running the app. The error
-`ModuleNotFoundError: No module named 'cv2'` means the selected Python
-interpreter does not have this project's OpenCV dependency; it does not mean
-the import name should be changed. The pip package is `opencv-python`, while
-its Python import name is `cv2`.
+![Automatic monitoring dashboard](img.png)
 
 ## Run
 
-```powershell
-.\.venv\Scripts\python.exe main.py
+Install Python 3.10 or later, then install the dependencies and start the app:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-Alternatively, after activating the environment, run `python main.py`.
+Python must include Tkinter. The project also requires `models/yolo11n.pt` and `mixkit-classic-alarm-995.wav`.
 
-Choose **Open Video**, then **Start Detection**. Choose **Draw Restricted
-Zone**, click at least three points on the preview, and double-click to finish.
-The point at the bottom-center of each person box is used for zone membership.
-Use **Clear Restricted Zone** to remove it. Press Space to start/pause processing.
+## Usage
 
-Supported inputs are MP4, AVI, MOV, and MKV when the installed OpenCV backend
-can decode them. The supplied `worker-zone-detection.mp4` is retained as a
-read-only test video. The application never records or exports video.
+1. Select **Open Video**.
+2. Select **Draw Restricted Zone**, click at least three points, then double-click to finish.
+3. Select **Start Detection**.
 
-The default model path is `models/yolo11n.pt`. If using different weights,
-update `DEFAULT_MODEL` near the top of `main.py`; do not enable runtime model
-downloads. The alarm always uses the supplied WAV file. Alarm playback can be
-disabled with **Alarm ON**.
+Press Space to start or pause detection. Supported formats are MP4, AVI, MOV, and MKV, depending on the installed OpenCV video backend.
 
 ## Tests
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
+```bash
+python -m pytest -q
 ```
-
-The tests cover local person-result parsing, polygon geometry, and alarm
-playback behavior. GUI/video integration should also be checked manually with
-the included test video because Tkinter display and audio devices are platform
-dependent.
-
-## Privacy
-
-There is no database, API server, event history, configuration persistence,
-snapshot capture, video recording, cloud service, or external inference API.
-Video frames and zones are processed locally and discarded when the program
-closes.
