@@ -22,6 +22,8 @@ recordings/
 snapshots/
 evidence/
 
-# Streamlit local state
-.streamlit/secrets.toml
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
 
