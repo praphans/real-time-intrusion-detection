@@ -3,4 +3,4 @@ numpy>=1.24,<3
 ultralytics>=8.4.244,<9
 pygame>=2.5,<3
 Pillow>=10,<12
-pytest>=8,<9
+pytest>=9.2.0,<10
